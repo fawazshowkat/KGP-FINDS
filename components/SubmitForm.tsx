@@ -30,8 +30,7 @@ export default function SubmitForm() {
     const supabase = getSupabaseBrowser();
     if (!supabase) { setError("Database settings are missing. Complete the setup steps in README.md."); return; }
     setBusy(true);
-    const { data: authData } = await supabase.auth.getUser();
-    const user = authData.user;
+    const { data: authData } = await supabase.auth.getUser().then(({ data }: { data: { user: { id: string } | null } }) => { setUserId(data.user?.id ?? null); setChecking(false); });
     if (!user) { setError("Please sign in before submitting a resource."); setBusy(false); return; }
     const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_").slice(-100);
     const filePath = `${user.id}/${crypto.randomUUID()}-${safeName}`;
