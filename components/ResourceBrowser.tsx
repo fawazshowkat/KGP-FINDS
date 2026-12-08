@@ -36,7 +36,7 @@ export default function ResourceBrowser() {
       .eq("status", "approved")
       .order("created_at", { ascending: false })
       .limit(100)
-      .then(({ data, error }) => {
+      .then(({ data, error }: { data: Resource[] | null; error: unknown }) => {
         if (!active) return;
         if (error) setMessage("Could not load resources. Check the database setup and table policies.");
         else setResources((data ?? []) as Resource[]);
