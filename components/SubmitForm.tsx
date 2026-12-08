@@ -20,8 +20,7 @@ export default function SubmitForm() {
   useEffect(() => {
     const supabase = getSupabaseBrowser();
     if (!supabase) { setChecking(false); return; }
-    supabase.auth.getUser().then(({ data }) => { setUserId(data.user?.id ?? null); setChecking(false); });
-  }, []);
+    supabase.auth.getUser().then(({ data }: { data: { user: { id: string } | null } }) => { setUserId(data.user?.id ?? null); setChecking(false); });
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault(); setError(""); setSuccess("");
