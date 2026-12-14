@@ -8,19 +8,20 @@ export default function HomePage() {
         <div className="hero-content wrap">
           <div className="eyebrow"><span className="eyebrow-dot" /> THE STUDENT-POWERED KNOWLEDGE HUB</div>
           <h1>Find what you need.<br /><em>Share what you know.</em></h1>
-          <p className="hero-copy">One library for question papers, notes, practical files and everything that helps KGP students move forward.</p>
+          <p className="hero-copy">One library for question papers, notes, practical files, and an AI study assistant to help KGP students move forward.</p>
           <div className="hero-actions">
             <a className="button button-primary" href="#library">Explore resources <span>↗</span></a>
+            <a className="button button-ghost" href="/ai">Ask Study AI <span>✦</span></a>
             <a className="button button-ghost" href="/submit">Contribute a file</a>
           </div>
-          <div className="hero-meta"><span>✦ Community contributions</span><span>✦ Admin-reviewed uploads</span><span>✦ Free to explore</span></div>
+          <div className="hero-meta"><span>✦ AI Study Assistant</span><span>✦ Community contributions</span><span>✦ Admin-reviewed uploads</span></div>
         </div>
         <div className="hero-side-note">KASHMIR GOVERNMENT POLYTECHNIC COLLEGE · SRINAGAR</div>
       </section>
       <section className="stats-strip wrap" aria-label="Library highlights">
         <div><strong>01</strong><span>Browse resources</span></div>
-        <div><strong>02</strong><span>Upload your material</span></div>
-        <div><strong>03</strong><span>Admin reviews</span></div>
+        <div><strong>02</strong><span>Ask Study AI</span></div>
+        <div><strong>03</strong><span>Upload material</span></div>
         <div><strong>04</strong><span>Everyone benefits</span></div>
       </section>
       <section id="library" className="library-section wrap">
