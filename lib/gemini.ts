@@ -10,7 +10,7 @@ export async function askStudyAI(prompt: string, context?: string) {
     : `You are an expert study assistant for Kashmir Government Polytechnic (KGP) engineering students. Give a clear, exam-ready answer.\n\nStudent Question:\n${prompt}`;
 
   const res = await fetch(
-    "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+    "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
     {
       method: "POST",
       headers: {
