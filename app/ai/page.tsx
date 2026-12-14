@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 
 const QUICK_TOPICS = [
@@ -18,14 +18,14 @@ const STARTER_PROMPTS = [
 ];
 
 export default function AIStudyPage() {
-  const [subject, setSubject] = useState<string>("");
-  const [question, setQuestion] = useState<string>("");
-  const [answer, setAnswer] = useState<string>("");
-  const [error, setError] = useState<string>("");
-  const [loading, setLoading] = useState<boolean>(false);
-  const [copied, setCopied] = useState<boolean>(false);
+  const [subject, setSubject] = useState("");
+  const [question, setQuestion] = useState("");
+  const [answer, setAnswer] = useState("");
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [copied, setCopied] = useState(false);
 
-  async function handleAsk(e: React.FormEvent) {
+  async function handleAsk(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (!question.trim() || loading) return;
 
@@ -68,25 +68,62 @@ export default function AIStudyPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#0c2419] text-[#f4f1ea] px-4 py-8">
-      <div className="max-w-2xl mx-auto space-y-6">
-        <div className="flex items-center justify-between">
+    <main
+      style={{
+        minHeight: "100vh",
+        backgroundColor: "#f4f1ea",
+        color: "#122b1f",
+        padding: "24px 16px 48px",
+        fontFamily: "system-ui, -apple-system, sans-serif",
+      }}
+    >
+      <div style={{ maxWidth: "680px", margin: "0 auto" }}>
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            marginBottom: "20px",
+          }}
+        >
           <Link
             href="/"
-            className="text-sm text-[#b8d4c3] hover:text-white transition"
+            style={{
+              color: "#16422e",
+              textDecoration: "none",
+              fontSize: "14px",
+              fontWeight: 600,
+            }}
           >
-            ← Back to KGP FINDS
+            ← Back to Home
           </Link>
-          <span className="text-xs font-medium px-3 py-1 rounded-full bg-[#163d2b] text-[#b5d970] border border-[#265c42]">
+          <span
+            style={{
+              backgroundColor: "#16422e",
+              color: "#d4ec9a",
+              fontSize: "12px",
+              fontWeight: 600,
+              padding: "5px 12px",
+              borderRadius: "999px",
+            }}
+          >
             KGP AI Study Engine
           </span>
         </div>
 
-        <div className="space-y-2">
-          <h1 className="text-3xl font-bold tracking-tight text-white">
+        <div
+          style={{
+            backgroundColor: "#16422e",
+            color: "#ffffff",
+            borderRadius: "20px",
+            padding: "24px",
+            marginBottom: "20px",
+          }}
+        >
+          <h1 style={{ fontSize: "26px", fontWeight: 700, margin: "0 0 8px" }}>
             Ask KGP Study AI
           </h1>
-          <p className="text-sm text-[#b8d4c3]">
+          <p style={{ fontSize: "14px", color: "#cfe3d8", margin: 0, lineHeight: 1.5 }}>
             Solve previous year questions, summarize notes, and get exam-ready
             explanations tailored for KGP diploma subjects.
           </p>
@@ -94,10 +131,26 @@ export default function AIStudyPage() {
 
         <form
           onSubmit={handleAsk}
-          className="bg-[#113122] border border-[#23543d] rounded-2xl p-5 space-y-4 shadow-lg"
+          style={{
+            backgroundColor: "#ffffff",
+            border: "1px solid #dce3dc",
+            borderRadius: "20px",
+            padding: "20px",
+            boxShadow: "0 4px 14px rgba(18, 43, 31, 0.05)",
+          }}
         >
-          <div className="space-y-2">
-            <label className="block text-xs font-semibold uppercase tracking-wider text-[#9ec2ae]">
+          <div style={{ marginBottom: "18px" }}>
+            <label
+              style={{
+                display: "block",
+                fontSize: "12px",
+                fontWeight: 700,
+                textTransform: "uppercase",
+                letterSpacing: "0.05em",
+                color: "#3c5c4c",
+                marginBottom: "8px",
+              }}
+            >
               Subject (Optional)
             </label>
             <input
@@ -105,28 +158,54 @@ export default function AIStudyPage() {
               value={subject}
               onChange={(e) => setSubject(e.target.value)}
               placeholder="e.g. Data Structures, Computer Networks..."
-              className="w-full rounded-xl bg-[#0c2419] border border-[#275c43] px-3.5 py-2.5 text-sm text-white placeholder-[#6d9480] focus:outline-none focus:border-[#b5d970]"
+              style={{
+                width: "100%",
+                boxSizing: "border-box",
+                padding: "11px 14px",
+                borderRadius: "12px",
+                border: "1px solid #c7d4cb",
+                fontSize: "14px",
+                marginBottom: "10px",
+              }}
             />
-            <div className="flex flex-wrap gap-1.5 pt-1">
-              {QUICK_TOPICS.map((topic) => (
-                <button
-                  key={topic}
-                  type="button"
-                  onClick={() => setSubject(topic)}
-                  className={`text-xs px-2.5 py-1 rounded-lg border transition ${
-                    subject === topic
-                      ? "bg-[#b5d970] text-[#0c2419] border-[#b5d970] font-medium"
-                      : "bg-[#0c2419] text-[#b8d4c3] border-[#23543d] hover:border-[#b5d970]"
-                  }`}
-                >
-                  {topic}
-                </button>
-              ))}
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "6px" }}>
+              {QUICK_TOPICS.map((topic) => {
+                const active = subject === topic;
+                return (
+                  <button
+                    key={topic}
+                    type="button"
+                    onClick={() => setSubject(topic)}
+                    style={{
+                      fontSize: "12px",
+                      padding: "6px 11px",
+                      borderRadius: "999px",
+                      border: active ? "1px solid #16422e" : "1px solid #cdd8d1",
+                      backgroundColor: active ? "#16422e" : "#f4f1ea",
+                      color: active ? "#ffffff" : "#16422e",
+                      fontWeight: 600,
+                      cursor: "pointer",
+                    }}
+                  >
+                    {topic}
+                  </button>
+                );
+              })}
             </div>
           </div>
 
-          <div className="space-y-2">
-            <label className="block text-xs font-semibold uppercase tracking-wider text-[#9ec2ae]">
+          <div style={{ marginBottom: "16px" }}>
+            <label
+              style={{
+                display: "block",
+                fontSize: "12px",
+                fontWeight: 700,
+                textTransform: "uppercase",
+                letterSpacing: "0.05em",
+                color: "#3c5c4c",
+                marginBottom: "8px",
+              }}
+            >
               Your Question or PYQ
             </label>
             <textarea
@@ -134,20 +213,39 @@ export default function AIStudyPage() {
               value={question}
               onChange={(e) => setQuestion(e.target.value)}
               placeholder="Paste a previous year question or ask any topic..."
-              className="w-full rounded-xl bg-[#0c2419] border border-[#275c43] px-3.5 py-3 text-sm text-white placeholder-[#6d9480] focus:outline-none focus:border-[#b5d970]"
               required
+              style={{
+                width: "100%",
+                boxSizing: "border-box",
+                padding: "12px 14px",
+                borderRadius: "12px",
+                border: "1px solid #c7d4cb",
+                fontSize: "14px",
+                fontFamily: "inherit",
+              }}
             />
           </div>
 
-          <div className="space-y-1.5">
-            <p className="text-xs text-[#8eb39e]">Try an example:</p>
-            <div className="flex flex-col gap-1.5">
+          <div style={{ marginBottom: "18px" }}>
+            <p style={{ fontSize: "12px", color: "#527060", margin: "0 0 8px" }}>
+              Try an example:
+            </p>
+            <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
               {STARTER_PROMPTS.map((sample) => (
                 <button
                   key={sample}
                   type="button"
                   onClick={() => setQuestion(sample)}
-                  className="text-left text-xs text-[#cde3d6] bg-[#0c2419]/80 hover:bg-[#0c2419] border border-[#204c37] rounded-lg px-3 py-2 transition"
+                  style={{
+                    textAlign: "left",
+                    fontSize: "12px",
+                    padding: "9px 12px",
+                    borderRadius: "10px",
+                    border: "1px solid #dce4de",
+                    backgroundColor: "#f8f7f3",
+                    color: "#1b3b2b",
+                    cursor: "pointer",
+                  }}
                 >
                   {sample}
                 </button>
@@ -158,33 +256,96 @@ export default function AIStudyPage() {
           <button
             type="submit"
             disabled={loading || !question.trim()}
-            className="w-full rounded-xl bg-[#b5d970] hover:bg-[#c5e586] disabled:opacity-50 text-[#0c2419] font-semibold text-sm py-3 transition cursor-pointer"
+            style={{
+              width: "100%",
+              padding: "13px",
+              borderRadius: "12px",
+              border: "none",
+              backgroundColor: "#16422e",
+              color: "#d4ec9a",
+              fontSize: "15px",
+              fontWeight: 700,
+              cursor: loading ? "wait" : "pointer",
+              opacity: loading || !question.trim() ? 0.6 : 1,
+            }}
           >
             {loading ? "Thinking..." : "Get Exam-Ready Answer"}
           </button>
         </form>
 
         {error && (
-          <div className="rounded-xl bg-red-950/70 border border-red-700/60 px-4 py-3 text-sm text-red-200">
+          <div
+            style={{
+              marginTop: "16px",
+              padding: "14px 16px",
+              borderRadius: "12px",
+              backgroundColor: "#fde8e8",
+              border: "1px solid #f5b7b7",
+              color: "#8a1f1f",
+              fontSize: "13px",
+              wordBreak: "break-word",
+            }}
+          >
             {error}
           </div>
         )}
 
         {answer && (
-          <div className="bg-[#113122] border border-[#2b664a] rounded-2xl p-5 space-y-3 shadow-lg">
-            <div className="flex items-center justify-between border-b border-[#23543d] pb-2.5">
-              <span className="text-xs font-semibold uppercase tracking-wider text-[#b5d970]">
+          <div
+            style={{
+              marginTop: "20px",
+              backgroundColor: "#ffffff",
+              border: "1px solid #cdd8d1",
+              borderRadius: "20px",
+              padding: "20px",
+              boxShadow: "0 4px 14px rgba(18, 43, 31, 0.05)",
+            }}
+          >
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                borderBottom: "1px solid #e4eae5",
+                paddingBottom: "10px",
+                marginBottom: "12px",
+              }}
+            >
+              <span
+                style={{
+                  fontSize: "12px",
+                  fontWeight: 700,
+                  textTransform: "uppercase",
+                  color: "#16422e",
+                }}
+              >
                 AI Answer
               </span>
               <button
                 type="button"
                 onClick={handleCopy}
-                className="text-xs px-2.5 py-1 rounded-lg bg-[#0c2419] text-[#cde3d6] border border-[#275c43] hover:border-[#b5d970]"
+                style={{
+                  fontSize: "12px",
+                  padding: "5px 10px",
+                  borderRadius: "8px",
+                  border: "1px solid #c7d4cb",
+                  backgroundColor: "#f4f1ea",
+                  color: "#16422e",
+                  fontWeight: 600,
+                  cursor: "pointer",
+                }}
               >
                 {copied ? "Copied!" : "Copy"}
               </button>
             </div>
-            <div className="text-sm leading-relaxed text-[#f4f1ea] whitespace-pre-wrap">
+            <div
+              style={{
+                fontSize: "14px",
+                lineHeight: 1.65,
+                whiteSpace: "pre-wrap",
+                color: "#122b1f",
+              }}
+            >
               {answer}
             </div>
           </div>
